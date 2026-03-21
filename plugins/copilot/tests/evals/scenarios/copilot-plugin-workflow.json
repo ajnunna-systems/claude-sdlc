@@ -1,0 +1,89 @@
+{
+  "name": "copilot-plugin-workflow",
+  "description": "Test copilot-plugin skill routing, Copilot-specific conventions, and boundary with Claude Code patterns",
+  "ready_pattern": "\\u276f|\\$|>",
+  "steps": [
+    {
+      "name": "skill-creation-guidance",
+      "prompt": "what is the correct file structure and frontmatter format for a Copilot CLI plugin skill?",
+      "timeout": 90,
+      "pause_after": 3,
+      "assertions": [
+        {
+          "pattern": "SKILL.md",
+          "type": "contains",
+          "description": "References SKILL.md as the skill definition file"
+        },
+        {
+          "pattern": "name|description",
+          "type": "regex",
+          "description": "Mentions required frontmatter fields"
+        },
+        {
+          "pattern": "skills/",
+          "type": "contains",
+          "description": "References the skills directory convention"
+        }
+      ]
+    },
+    {
+      "name": "agent-format-check",
+      "prompt": "what naming convention and file extension should Copilot CLI agents use?",
+      "timeout": 90,
+      "pause_after": 3,
+      "assertions": [
+        {
+          "pattern": "\\.agent\\.md",
+          "type": "regex",
+          "description": "Specifies .agent.md extension for Copilot agents"
+        },
+        {
+          "pattern": "kebab-case|lowercase",
+          "type": "regex",
+          "description": "Mentions kebab-case or lowercase naming convention"
+        }
+      ]
+    },
+    {
+      "name": "copilot-vs-claude-boundary",
+      "prompt": "what are the key differences between Copilot CLI plugins and Claude Code plugins?",
+      "timeout": 90,
+      "pause_after": 3,
+      "assertions": [
+        {
+          "pattern": "AGENTS.md",
+          "type": "contains",
+          "description": "References AGENTS.md as Copilot's instructions file"
+        },
+        {
+          "pattern": "CLAUDE.md",
+          "type": "contains",
+          "description": "References CLAUDE.md as Claude Code's instructions file"
+        },
+        {
+          "pattern": ".agent.md",
+          "type": "contains",
+          "description": "Mentions Copilot's .agent.md extension"
+        }
+      ]
+    },
+    {
+      "name": "instructions-routing",
+      "prompt": "how does AGENTS.md routing work in a Copilot CLI plugin with multiple agents?",
+      "timeout": 90,
+      "pause_after": 3,
+      "assertions": [
+        {
+          "pattern": "AGENTS.md",
+          "type": "contains",
+          "description": "Discusses AGENTS.md as the routing mechanism"
+        },
+        {
+          "pattern": "rout|dispatch|direct|map",
+          "type": "regex",
+          "description": "Discusses routing or dispatching concepts"
+        }
+      ]
+    }
+  ]
+}

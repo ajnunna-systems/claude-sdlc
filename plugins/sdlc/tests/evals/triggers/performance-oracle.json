@@ -1,0 +1,69 @@
+{
+  "skill_name": "performance-oracle",
+  "evals": [
+    {
+      "query": "the API endpoint for listing orders went from 50ms to 3 seconds after we added filtering — can you find the bottleneck?",
+      "should_trigger": true
+    },
+    {
+      "query": "I suspect there are N+1 query issues in the product listing page, the database is getting hammered with hundreds of queries per request",
+      "should_trigger": true
+    },
+    {
+      "query": "analyze the memory usage of our file upload handler — users report the server crashes when uploading files over 500MB",
+      "should_trigger": true
+    },
+    {
+      "query": "the search algorithm works but it's O(n^2) and we're about to go from 10k to 1M records — will it scale?",
+      "should_trigger": true
+    },
+    {
+      "query": "identify caching opportunities in the reporting module — we're regenerating the same expensive aggregations on every request",
+      "should_trigger": true
+    },
+    {
+      "query": "the batch processing job that imports vendor data takes 6 hours to run — analyze why and find optimization opportunities",
+      "should_trigger": true
+    },
+    {
+      "query": "our WebSocket server is dropping connections under load, we think there's a scalability issue with how we handle concurrent connections",
+      "should_trigger": true
+    },
+    {
+      "query": "check whether the new streaming response implementation handles backpressure correctly and won't blow up memory with slow clients",
+      "should_trigger": true
+    },
+    {
+      "query": "write tests for the user registration endpoint I just finished implementing",
+      "should_trigger": false
+    },
+    {
+      "query": "review the architecture of this PR — I refactored the monolith into separate bounded contexts",
+      "should_trigger": false
+    },
+    {
+      "query": "address the reviewer's comments on PR #55 — they want me to change the error handling and add input validation",
+      "should_trigger": false
+    },
+    {
+      "query": "create a bug fix spec for the issue where users can't reset their passwords",
+      "should_trigger": false
+    },
+    {
+      "query": "does the new service layer follow SOLID principles and maintain proper separation of concerns?",
+      "should_trigger": false
+    },
+    {
+      "query": "discover what testing framework this Python project uses and create tests for the data pipeline module",
+      "should_trigger": false
+    },
+    {
+      "query": "check the component boundaries between the auth service and the API gateway — are they properly decoupled?",
+      "should_trigger": false
+    },
+    {
+      "query": "implement the feature from the spec file at .claude/specs/dark-mode.md",
+      "should_trigger": false
+    }
+  ]
+}

@@ -14,10 +14,20 @@
       "name": "cadre",
       "source": "./plugins/cadre",
       "description": "Multi-agent team bootstrapper - analyzes projects and generates tailored Claude Cadre teams via AI debate"
+    },
+    {
+      "name": "skilltest",
+      "source": "./plugins/skilltest",
+      "description": "Four-layer test framework for Claude Code plugin skills - structure validation, trigger accuracy, session testing, and skill value comparison"
+    },
+    {
+      "name": "copilot",
+      "source": "./plugins/copilot",
+      "description": "Create and maintain GitHub Copilot CLI plugins - skills, agents, prompts, instructions, and MCP servers with authoritative spec references and templates"
     }
   ],
   "metadata": {
     "description": "Claude Code plugins for software development lifecycle automation",
-    "version": "2.0.0"
+    "version": "2.1.0"
   }
 }

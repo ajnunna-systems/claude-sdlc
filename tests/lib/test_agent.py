@@ -269,13 +269,14 @@ class TestBuildPlan:
 class TestLocatePlanFile:
     """Tests for locate_plan_file function."""
 
-    @patch('subprocess.run')
-    def test_successful_locate(self, mock_run, mock_logger):
-        """Test successful plan file location using git status."""
-        mock_run.return_value = Mock(
-            returncode=0,
-            stdout="?? .claude/specs/test-plan.md\nM  some-file.py",
-            stderr=""
+    @patch('sdlc.lib.agent.execute_slash_command')
+    @patch('sdlc.lib.agent.resolve_slash_command')
+    def test_successful_locate(self, mock_resolve, mock_execute, mock_logger):
+        """Test successful plan file location via slash command."""
+        mock_resolve.return_value = "/locate"
+        mock_execute.return_value = Mock(
+            success=True,
+            output=".claude/specs/test-plan.md",
         )
 
         file_path, error = locate_plan_file("Previous output", "test-adw", mock_logger)
@@ -283,31 +284,35 @@ class TestLocatePlanFile:
         assert file_path == ".claude/specs/test-plan.md"
         assert error is None
 
-    @patch('subprocess.run')
-    def test_no_file_found(self, mock_run, mock_logger):
-        """Test when no plan file is found."""
-        mock_run.return_value = Mock(
-            returncode=0,
-            stdout="M  some-file.py\nM  another-file.py",
-            stderr=""
+    @patch('sdlc.lib.agent.execute_slash_command')
+    @patch('sdlc.lib.agent.resolve_slash_command')
+    def test_no_file_found(self, mock_resolve, mock_execute, mock_logger):
+        """Test when no plan file is found (command returns '0')."""
+        mock_resolve.return_value = "/locate"
+        mock_execute.return_value = Mock(
+            success=True,
+            output="0",
         )
 
         file_path, error = locate_plan_file("Previous output", "test-adw", mock_logger)
 
         assert file_path is None
-        assert "No plan file found" in error
+        assert "Plan file not found" in error
 
-    @patch('subprocess.run')
-    def test_git_status_failure(self, mock_run, mock_logger):
-        """Test when git status fails."""
-        mock_run.side_effect = subprocess.CalledProcessError(
-            1, "git status", stderr="Git error"
+    @patch('sdlc.lib.agent.execute_slash_command')
+    @patch('sdlc.lib.agent.resolve_slash_command')
+    def test_command_failure(self, mock_resolve, mock_execute, mock_logger):
+        """Test when the locate slash command fails."""
+        mock_resolve.return_value = "/locate"
+        mock_execute.return_value = Mock(
+            success=False,
+            output="Command failed",
         )
 
         file_path, error = locate_plan_file("Previous output", "test-adw", mock_logger)
 
         assert file_path is None
-        assert "Git status failed" in error
+        assert error == "Command failed"
 
 
 class TestCommitChanges:

@@ -1,0 +1,69 @@
+{
+  "skill_name": "test-framework",
+  "evals": [
+    {
+      "query": "validate the structure of my Claude Code plugin — check if plugin.json, agents, and skills are all correct",
+      "should_trigger": true
+    },
+    {
+      "query": "I want to test whether my skill description triggers correctly for the right prompts. Can you create trigger evals?",
+      "should_trigger": true
+    },
+    {
+      "query": "run a session scenario to test if my agents route correctly across multiple turns of conversation",
+      "should_trigger": true
+    },
+    {
+      "query": "I need to compare whether my skill actually helps or if the model handles it fine without — run a with-vs-without comparison",
+      "should_trigger": true
+    },
+    {
+      "query": "create a trigger eval set for my new 'deploy' skill with 8 positive and 8 negative test queries",
+      "should_trigger": true
+    },
+    {
+      "query": "the search skill is firing for infrastructure prompts, which is wrong. Help me debug the trigger accuracy",
+      "should_trigger": true
+    },
+    {
+      "query": "show me the test inventory — which skills have trigger evals and which have session scenarios?",
+      "should_trigger": true
+    },
+    {
+      "query": "I changed my skill's description and want to verify it still triggers correctly. Run the L2 trigger evaluation",
+      "should_trigger": true
+    },
+    {
+      "query": "implement the dark mode feature from the spec file",
+      "should_trigger": false
+    },
+    {
+      "query": "fix the bug where users can't reset their passwords",
+      "should_trigger": false
+    },
+    {
+      "query": "create a pull request for my changes on the feature branch",
+      "should_trigger": false
+    },
+    {
+      "query": "review the architecture of the payment service refactoring",
+      "should_trigger": false
+    },
+    {
+      "query": "write unit tests for the user registration endpoint using pytest",
+      "should_trigger": false
+    },
+    {
+      "query": "analyze the database query performance — I think there are N+1 issues",
+      "should_trigger": false
+    },
+    {
+      "query": "set up a new multi-agent team for this project",
+      "should_trigger": false
+    },
+    {
+      "query": "resolve the review comments on my PR and reply to each thread",
+      "should_trigger": false
+    }
+  ]
+}

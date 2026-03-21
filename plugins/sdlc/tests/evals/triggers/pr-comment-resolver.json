@@ -1,0 +1,69 @@
+{
+  "skill_name": "pr-comment-resolver",
+  "evals": [
+    {
+      "query": "there are 5 unresolved review comments on PR #42 — please go through each one, make the requested changes, and reply to the reviewers",
+      "should_trigger": true
+    },
+    {
+      "query": "the code reviewer asked me to refactor the error handling in the auth middleware, can you address that feedback and resolve the thread?",
+      "should_trigger": true
+    },
+    {
+      "query": "handle all the outstanding review feedback on my pull request before I can get it merged",
+      "should_trigger": true
+    },
+    {
+      "query": "a reviewer flagged a security concern about SQL injection in my PR comment — please fix it and post a reply explaining what you changed",
+      "should_trigger": true
+    },
+    {
+      "query": "I got review comments asking for better variable names and to extract a helper function — can you implement those changes?",
+      "should_trigger": true
+    },
+    {
+      "query": "go through the PR review threads on #15 and resolve each comment by making the requested code changes",
+      "should_trigger": true
+    },
+    {
+      "query": "the reviewer left 3 comments on my PR: one about missing error handling, one about a naming convention, and one suggesting a design change. Please address all three",
+      "should_trigger": true
+    },
+    {
+      "query": "resolve the unresolved conversations on my pull request — the reviewer wants me to add input validation and improve the docstrings",
+      "should_trigger": true
+    },
+    {
+      "query": "write unit tests for the authentication feature I just finished building",
+      "should_trigger": false
+    },
+    {
+      "query": "review the architecture of my service changes — I want to know if the component boundaries are right",
+      "should_trigger": false
+    },
+    {
+      "query": "the API is slow, there might be N+1 queries in the order listing — can you analyze the database performance?",
+      "should_trigger": false
+    },
+    {
+      "query": "create a new pull request for the changes on my feature branch",
+      "should_trigger": false
+    },
+    {
+      "query": "analyze my PR for architectural compliance and check if it follows SOLID principles",
+      "should_trigger": false
+    },
+    {
+      "query": "run all the tests after my refactoring and tell me if anything broke",
+      "should_trigger": false
+    },
+    {
+      "query": "check for memory leaks in the connection pool — the server OOMs after running for a few hours",
+      "should_trigger": false
+    },
+    {
+      "query": "implement the search feature described in the spec at .claude/specs/full-text-search.md",
+      "should_trigger": false
+    }
+  ]
+}

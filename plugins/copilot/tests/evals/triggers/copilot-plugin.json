@@ -1,0 +1,85 @@
+{
+  "skill_name": "copilot-plugin",
+  "evals": [
+    {
+      "query": "I need to create a new GitHub Copilot CLI plugin with skills and agents for our team's code review workflow",
+      "should_trigger": true
+    },
+    {
+      "query": "help me write an AGENTS.md file that routes prompts to different custom agents in my Copilot plugin",
+      "should_trigger": true
+    },
+    {
+      "query": "I want to add a new skill to my existing Copilot CLI plugin that handles database migration generation",
+      "should_trigger": true
+    },
+    {
+      "query": "create a custom agent file for Copilot CLI that specializes in security code review with restricted tool access",
+      "should_trigger": true
+    },
+    {
+      "query": "how do I structure a plugin.json manifest for a Copilot CLI plugin? I need to declare agents and skills",
+      "should_trigger": true
+    },
+    {
+      "query": "validate my Copilot plugin structure — check if the agents, skills, and instructions files are all formatted correctly",
+      "should_trigger": true
+    },
+    {
+      "query": "I need to create path-specific instructions for Copilot that apply different coding guidelines to .ts and .py files",
+      "should_trigger": true
+    },
+    {
+      "query": "write a prompt file for GitHub Copilot CLI that generates API endpoint boilerplate with input variables",
+      "should_trigger": true
+    },
+    {
+      "query": "how do I add MCP server configuration to my Copilot CLI plugin for connecting to a custom tool server?",
+      "should_trigger": true
+    },
+    {
+      "query": "set up hooks in my Copilot plugin that run linting before code generation and format output after",
+      "should_trigger": true
+    },
+    {
+      "query": "create a new Claude Code agent that handles infrastructure deployment reviews",
+      "should_trigger": false
+    },
+    {
+      "query": "I want to write a CLAUDE.md file with project-specific instructions for my repository",
+      "should_trigger": false
+    },
+    {
+      "query": "implement the user authentication feature from the spec file using the SDLC workflow",
+      "should_trigger": false
+    },
+    {
+      "query": "run the trigger evaluation tests for my skill to check if the description accuracy is good enough",
+      "should_trigger": false
+    },
+    {
+      "query": "fix the bug where the API returns 500 errors when the request body is empty",
+      "should_trigger": false
+    },
+    {
+      "query": "create a pull request for the refactoring changes on the feature branch",
+      "should_trigger": false
+    },
+    {
+      "query": "set up a multi-agent team using cadre for this monorepo with frontend and backend packages",
+      "should_trigger": false
+    },
+    {
+      "query": "analyze the performance of our database queries — I suspect there are N+1 issues in the order service",
+      "should_trigger": false
+    },
+    {
+      "query": "write unit tests for the payment processing module using pytest with proper mocking",
+      "should_trigger": false
+    },
+    {
+      "query": "help me configure a VS Code extension that provides custom IntelliSense for our API schema",
+      "should_trigger": false
+    }
+  ]
+}

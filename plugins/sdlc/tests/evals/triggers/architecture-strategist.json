@@ -1,0 +1,69 @@
+{
+  "skill_name": "architecture-strategist",
+  "evals": [
+    {
+      "query": "review the architecture of the changes I made to the payment service — I added a new event-driven layer between the API and the database",
+      "should_trigger": true
+    },
+    {
+      "query": "do the refactoring changes I just pushed follow SOLID principles? I'm especially worried about the single responsibility of OrderProcessor",
+      "should_trigger": true
+    },
+    {
+      "query": "I'm splitting the user module into separate auth and profile services — analyze whether this component boundary makes sense architecturally",
+      "should_trigger": true
+    },
+    {
+      "query": "check the dependency graph after my refactor for circular dependencies between the notification, email, and template packages",
+      "should_trigger": true
+    },
+    {
+      "query": "I want to add a caching layer between the API gateway and the backend services — does this fit the existing architecture patterns in the codebase?",
+      "should_trigger": true
+    },
+    {
+      "query": "assess whether our new microservice design maintains proper separation of concerns and follows the hexagonal architecture we established",
+      "should_trigger": true
+    },
+    {
+      "query": "the PR has changes across 15 files touching both the domain layer and the infrastructure layer — review it for architectural compliance",
+      "should_trigger": true
+    },
+    {
+      "query": "we're introducing the repository pattern for data access — review if the implementation properly abstracts the database from the business logic",
+      "should_trigger": true
+    },
+    {
+      "query": "write unit tests for the new authentication middleware I just implemented",
+      "should_trigger": false
+    },
+    {
+      "query": "the homepage takes 4 seconds to load — find the performance bottleneck in the rendering pipeline",
+      "should_trigger": false
+    },
+    {
+      "query": "resolve the 3 unresolved review comments on my pull request #88 and post replies to each thread",
+      "should_trigger": false
+    },
+    {
+      "query": "create a feature specification for adding real-time notifications with WebSockets",
+      "should_trigger": false
+    },
+    {
+      "query": "run the full test suite and check for any regressions after my database migration",
+      "should_trigger": false
+    },
+    {
+      "query": "the batch import job is consuming 8GB of memory when processing large CSV files — analyze the memory usage",
+      "should_trigger": false
+    },
+    {
+      "query": "discover the testing patterns in this project and create tests for the user registration flow I just built",
+      "should_trigger": false
+    },
+    {
+      "query": "check if there's a memory leak in the WebSocket connection handler that's causing the server to OOM after 12 hours",
+      "should_trigger": false
+    }
+  ]
+}

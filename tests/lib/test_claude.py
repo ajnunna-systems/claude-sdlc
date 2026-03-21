@@ -169,17 +169,16 @@ class TestExecutePrompt:
 class TestCheckSlashCommandExists:
     """Tests for check_slash_command_exists function."""
 
-    @patch('os.path.exists')
-    def test_command_exists(self, mock_exists):
-        """Test when slash command exists."""
-        mock_exists.return_value = True
-        assert check_slash_command_exists("/feature") is True
-
-    @patch('os.path.exists')
-    def test_command_not_exists(self, mock_exists):
-        """Test when slash command does not exist."""
-        mock_exists.return_value = False
+    def test_non_sdlc_command_returns_false(self):
+        """Test that non-sdlc-prefixed commands return False."""
+        assert check_slash_command_exists("/feature") is False
         assert check_slash_command_exists("/nonexistent") is False
+
+    def test_sdlc_command_exists(self):
+        """Test that /sdlc: prefixed commands check plugin command files."""
+        # feature.md exists in plugins/sdlc/commands/
+        assert check_slash_command_exists("/sdlc:feature") is True
+        assert check_slash_command_exists("/sdlc:nonexistent") is False
 
 
 class TestResolveSlashCommand:
