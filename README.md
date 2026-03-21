@@ -1,106 +1,204 @@
-# Claude Software Development Lifecycle
+# Claude SDLC Plugin Marketplace
 
-A Software Development Lifecycle for use with Claude Code.
+A plugin marketplace for Claude Code providing software development lifecycle automation, AI plugin testing, Copilot CLI plugin development, and multi-agent team bootstrapping.
 
-## Quick Start (Plugin)
-
-Install the SDLC plugin in Claude Code:
-
-```
-/plugin marketplace add https://github.com/danielscholl/claude-sdlc
-/plugin install sdlc
-```
-
-## SDLC Slash Commands
-
-The plugin provides slash commands for Claude Code to manage development workflows:
-
-- `/sdlc:install` - Install dependencies and run setup
-- `/sdlc:prime` - Analyze and understand the codebase
-- `/sdlc:reset` - Clean up untracked files
-- `/sdlc:feature [description]` - Create a new feature with plan and implementation
-- `/sdlc:bug [description]` - Fix a bug with plan and implementation
-- `/sdlc:chore [description]` - Handle maintenance tasks
-- `/sdlc:branch [spec-file]` - Create a git branch
-- `/sdlc:implement [spec-file]` - Implement from a plan file
-- `/sdlc:pull_request [spec-file]` - Create a pull request
-- `/sdlc:commit [spec-file]` - Commit changes
-- `/sdlc:locate [spec-file]` - Locate plan files
-- `/sdlc:tools` - List available development tools
-
-## CLI Tool Installation
-
-The SDLC CLI tool enables automation via GitHub webhooks.
-
-### Install from GitHub (recommended)
+## Quick Start
 
 ```bash
-# Install directly from GitHub
+# Add the marketplace to Claude Code
+/plugin marketplace add https://github.com/danielscholl/claude-sdlc
+
+# Install any plugin
+/plugin install sdlc
+/plugin install skilltest
+/plugin install copilot
+/plugin install cadre
+```
+
+## Plugins
+
+### sdlc
+
+Software development lifecycle automation with slash commands, specialized agents, and GitHub/GitLab webhook watchers.
+
+**Commands:**
+
+| Command | Description |
+|---------|-------------|
+| `/sdlc:prime` | Analyze and understand the codebase |
+| `/sdlc:feature [description]` | Create a feature specification with deep codebase analysis |
+| `/sdlc:bug [description]` | Create a bug fix specification |
+| `/sdlc:chore [description]` | Create a maintenance task specification |
+| `/sdlc:implement [spec-file]` | Implement a specification with structured task tracking |
+| `/sdlc:tdd [description]` | Implement using strict Test-Driven Development |
+| `/sdlc:branch [spec-file]` | Create a git branch from a specification |
+| `/sdlc:commit [spec-file]` | Commit changes |
+| `/sdlc:pull_request [spec-file]` | Create a pull request |
+| `/sdlc:pr_resolve [PR-number]` | Resolve PR review comments in parallel |
+| `/sdlc:test_plan [module]` | Analyze tests and create test documentation |
+| `/sdlc:locate [spec-file]` | Locate specification files |
+| `/sdlc:install` | Install dependencies and run setup scripts |
+
+**Agents:**
+
+| Agent | Purpose | Tools |
+|-------|---------|-------|
+| `architecture-strategist` | Architectural review of code changes, design decisions, component boundaries | Read, Glob, Grep, Bash |
+| `performance-oracle` | Algorithmic complexity, database queries, memory usage, caching, scalability | Read, Glob, Grep, Bash |
+| `pr-comment-resolver` | Address PR review comments, implement fixes, post replies, resolve threads | Read, Edit, Write, Glob, Grep, Bash |
+
+All agents run on Sonnet for cost-efficient delegation.
+
+---
+
+### skilltest
+
+Four-layer test framework for validating Claude Code plugin skills remain well-maintained and purposeful.
+
+**Command:** `/skilltest:test-framework`
+
+**Skill:** `test-framework` — Validates plugin structure, tests trigger accuracy of skill descriptions, runs multi-turn session scenarios, and compares skill value (with vs without).
+
+**Testing Layers:**
+
+| Layer | What it Tests | Speed |
+|-------|--------------|-------|
+| L1 Structure | Plugin spec compliance, naming, cross-references | ~0.1s |
+| L2 Triggers | Skill description accuracy (precision/recall) | ~30s/query |
+| L3 Sessions | Multi-turn routing, context handling, boundaries | 2-3 min |
+| L4 Value | Does the skill actually help? (with vs without) | 5+ min |
+
+---
+
+### copilot
+
+Create and maintain GitHub Copilot CLI plugins with authoritative spec references and templates.
+
+**Command:** `/copilot:copilot-plugin`
+
+**Skill:** `copilot-plugin` — Builds Copilot CLI plugin components: skills, agents, prompts, custom instructions, path-specific instructions, AGENTS.md routing, MCP servers, and hooks.
+
+Includes reference specs for all Copilot CLI conventions, comparison matrices, a writing guide, and output templates.
+
+---
+
+### cadre
+
+Multi-agent team bootstrapper that analyzes your codebase and generates tailored agent teams via AI debate.
+
+**Command:** `/cadre:init`
+
+**Skill:** `init` — Analyzes project structure, runs an AI debate to determine optimal team composition, and generates `.claude/agents/*.md` files, config, and routing rules. Handles both existing projects and greenfield bootstrapping.
+
+## Testing
+
+A root Makefile provides a unified test runner across all plugins.
+
+```bash
+# Run all fast tests (L1 lint + L2 trigger validation + pytest)
+make test
+
+# Target a specific plugin
+make test P=copilot
+
+# Individual layers
+make lint                         # L1: Structure validation
+make unit                         # L2: Trigger eval dry-run
+make pytest                       # Unit tests for plugin scripts
+
+# Slower tests
+make integration                  # L3: Session tests (all plugins)
+make integration P=sdlc           # L3: Session tests (one plugin)
+make benchmark P=copilot S=copilot-plugin  # L4: Skill value comparison
+
+# Inventory
+make report                       # Test coverage across all plugins
+make test-skill P=copilot S=copilot-plugin # All layers for one skill
+```
+
+**Current coverage:**
+
+| Plugin | L1 Targets | L2 Trigger Evals | L3 Scenarios | Unit Tests |
+|--------|-----------|-----------------|-------------|------------|
+| sdlc | 21 | 48 (3 agents) | 1 (4 steps) | — |
+| copilot | 7 | 20 | 1 (4 steps) | 43 |
+| skilltest | 7 | 16 | — | 28 |
+
+## CLI Tool (Automation)
+
+The `sdlc` CLI tool enables autonomous execution of SDLC commands via GitHub webhook watchers.
+
+### Installation
+
+```bash
+# Install from GitHub
 uv tool install git+https://github.com/danielscholl/claude-sdlc
 
-# Verify installation
+# Verify
 sdlc --help
 sdlc health
 ```
 
-### Install from local clone
+### GitHub Watcher
+
+Start the watcher to respond to GitHub issue comments:
 
 ```bash
-# Clone and install locally
-git clone https://github.com/danielscholl/claude-sdlc
-cd claude-sdlc
-uv tool install --editable .
+sdlc watcher --port 8001
 ```
 
-See [sdlc/README.md](sdlc/README.md) for detailed CLI documentation.
+Then comment on any GitHub issue:
 
-## GitHub Watcher (Automation)
+```
+sdlc /feature add user profile page
+sdlc /bug fix login error
+sdlc please implement this          # AI classifies the task type
+sdlc /feature add dark mode --plan-only
+```
 
-The watcher enables autonomous execution of SDLC commands via GitHub issue comments - no human input required.
+**Workflows:**
 
-### Prerequisites
+- **Full automation:** branch → plan → implement → commit → PR
+- **Plan-only** (`--plan-only`): branch → plan → commit (stops for review)
 
-- SDLC CLI tool installed (see above)
-- Claude Code CLI installed and in PATH
+See [sdlc/README.md](sdlc/README.md) for CLI details and environment variables.
 
-### Usage
+## Development
 
-1. Start the watcher:
-   ```bash
-   sdlc watcher --port 8001
-   ```
+### Project Structure
 
-2. Comment on a GitHub issue with `sdlc`:
-   ```
-   # Explicit commands
-   sdlc /feature add user profile page
-   sdlc /bug fix login error
+```
+claude-sdlc/
+├── plugins/
+│   ├── sdlc/              # SDLC automation plugin
+│   │   ├── .claude-plugin/plugin.json
+│   │   ├── agents/        # 3 specialized agents
+│   │   ├── commands/      # 13 slash commands
+│   │   └── tests/         # Trigger evals + session scenarios
+│   ├── skilltest/         # Plugin testing framework
+│   │   ├── skills/test-framework/scripts/  # L1-L4 test scripts
+│   │   └── tests/         # Trigger evals + unit tests
+│   ├── copilot/           # Copilot CLI plugin builder
+│   │   ├── skills/copilot-plugin/
+│   │   │   ├── reference/ # 9 authoritative spec docs
+│   │   │   └── templates/ # 5 output templates
+│   │   └── tests/         # Trigger evals + scenarios + unit tests
+│   └── cadre/             # Multi-agent team bootstrapper
+│       └── skills/init/scripts/  # Analysis and generation scripts
+├── sdlc/                  # Python CLI tool (webhook watcher)
+├── tests/                 # CLI tool tests
+├── Makefile               # Cross-plugin test runner
+└── .claude-plugin/marketplace.json
+```
 
-   # AI classification (analyzes issue to determine type)
-   sdlc please implement this
+### Adding a New Plugin
 
-   # Plan-only
-   sdlc /feature add dark mode --plan-only
-   ```
+1. Create `plugins/{name}/.claude-plugin/plugin.json`
+2. Add skills, agents, or commands
+3. Register in `.claude-plugin/marketplace.json`
+4. Add trigger evals in `plugins/{name}/tests/evals/triggers/`
+5. Run `make test P={name}` to validate
 
-### Plan-Only Mode
+## License
 
-Add flags to generate only the plan without implementation:
-- `--plan-only`, `plan only`, `don't implement`, `no implementation`
-
-This is useful when you want to:
-- Review the approach before auto-implementing
-- Get human approval on the plan
-- Manually implement after planning
-
-### Workflow
-
-**Full Automation** (default):
-1. Creates branch → 2. Generates plan → 3. Implements → 4. Commits → 5. Creates PR
-
-**Plan-Only**:
-1. Creates branch → 2. Generates plan → 3. Commits plan (stops here)
-
-### Monitoring
-
-Logs are written to: `agents/{adw_id}/agent_workflow/execution.log`
+MIT

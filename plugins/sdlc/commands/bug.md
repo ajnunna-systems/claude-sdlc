@@ -140,7 +140,7 @@ allowed-tools: Write, Read, Glob, Grep, Task
       ## Testing Strategy
 
       ### Regression Tests
-      [Tests to ensure the bug is fixed - validator agent will create during implementation]
+      [Tests to ensure the bug is fixed - will be created during implementation]
 
       ### Edge Case Tests
       [Tests for related edge cases]

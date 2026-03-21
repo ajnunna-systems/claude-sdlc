@@ -122,7 +122,7 @@ allowed-tools: Write, Read, Glob, Grep, Task
       ## Testing Strategy
 
       ### Unit Tests
-      [Describe unit tests needed - validator agent will create during implementation]
+      [Describe unit tests needed - will be created during implementation]
 
       ### Integration Tests
       [Describe integration tests needed]

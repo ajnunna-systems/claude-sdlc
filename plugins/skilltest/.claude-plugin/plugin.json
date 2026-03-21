@@ -1,0 +1,20 @@
+{
+  "name": "skilltest",
+  "version": "0.1.0",
+  "description": "Four-layer test framework for Claude Code plugin skills — structure validation, trigger accuracy, session testing, and skill value comparison",
+  "author": {
+    "name": "Daniel Scholl",
+    "email": "daniel.scholl@microsoft.com"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/danielscholl/claude-sdlc",
+  "homepage": "https://github.com/danielscholl/claude-sdlc",
+  "keywords": [
+    "testing",
+    "skills",
+    "evals",
+    "validation",
+    "triggers",
+    "quality"
+  ]
+}

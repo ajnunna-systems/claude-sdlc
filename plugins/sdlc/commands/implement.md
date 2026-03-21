@@ -71,22 +71,9 @@ allowed-tools: Edit, Write, Read, Bash, Glob, Grep, Task, TodoWrite
   </phase>
 
   <phase number="5" name="validation">
-    <step name="launch-validator" importance="critical">
-      <action>Launch validator agent using Task tool</action>
-      <provide>
-        <item>Detailed description of what was built</item>
-        <item>List of features and files modified</item>
-        <item>Testing strategy from spec</item>
-      </provide>
-      <validator-will>
-        <item>Create focused unit tests</item>
-        <item>Test edge cases and error handling</item>
-        <item>Run tests using project framework</item>
-        <item>Report results and issues</item>
-      </validator-will>
-    </step>
-
-    <step name="additional-validation">
+    <step name="test-and-validate" importance="critical">
+      <action>Discover the project's testing patterns and create focused tests (3-5 per feature)</action>
+      <action>Run the full test suite and verify no regressions</action>
       <action>Run all validation commands from spec</action>
       <action>Check integration between components</action>
       <action>Ensure acceptance criteria are met</action>
@@ -136,7 +123,7 @@ allowed-tools: Edit, Write, Read, Bash, Glob, Grep, Task, TodoWrite
     <rule>VALIDATE before marking complete</rule>
     <rule>TRACK progress continuously with TodoWrite</rule>
     <rule>ANALYZE codebase thoroughly first</rule>
-    <rule>TEST everything with validator agent</rule>
+    <rule>TEST everything by discovering project test patterns and writing focused tests</rule>
     <rule>FOLLOW patterns from codebase analysis</rule>
     <rule>DOCUMENT significant decisions</rule>
   </workflow-rules>

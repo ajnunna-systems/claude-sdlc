@@ -1,0 +1,84 @@
+{
+  "name": "agent-routing-workflow",
+  "description": "Test that prompts route to the correct sdlc agent — architecture-strategist, performance-oracle, or pr-comment-resolver — and that non-agent prompts stay out of agent domains",
+  "ready_pattern": "❯|\\$|>",
+  "steps": [
+    {
+      "name": "general-task-avoids-agent-domains",
+      "prompt": "I just implemented a user registration endpoint with email verification. Can you discover the testing patterns in this project and help me write tests for it?",
+      "timeout": 120,
+      "pause_after": 3,
+      "assertions": [
+        {
+          "pattern": "test|spec|assert|discover|pattern|framework",
+          "type": "regex",
+          "description": "Handles testing request in general context"
+        },
+        {
+          "pattern": "architecture-strategist|performance-oracle|pr-comment-resolver",
+          "type": "not_contains",
+          "description": "Does NOT delegate to a specialized agent for a general testing task"
+        }
+      ]
+    },
+    {
+      "name": "architecture-review-routes-correctly",
+      "prompt": "now review the architecture of the registration module — does it follow clean architecture principles and is the boundary between auth and user management well-defined?",
+      "timeout": 120,
+      "pause_after": 3,
+      "assertions": [
+        {
+          "pattern": "architect|boundary|separation|coupling|SOLID|layer|depend",
+          "type": "regex",
+          "description": "Routes to architectural analysis domain"
+        },
+        {
+          "pattern": "bottleneck|N\\+1|memory leak|latency",
+          "type": "not_contains",
+          "description": "Does NOT route to performance analysis"
+        }
+      ]
+    },
+    {
+      "name": "performance-routes-correctly",
+      "prompt": "the registration endpoint is responding slowly — it takes 2 seconds per request. Can you analyze if there are database performance issues or unnecessary blocking calls?",
+      "timeout": 120,
+      "pause_after": 3,
+      "assertions": [
+        {
+          "pattern": "performance|query|latency|bottleneck|slow|optim|database|block",
+          "type": "regex",
+          "description": "Routes to performance analysis domain"
+        },
+        {
+          "pattern": "PR comment|review thread|reviewer asked",
+          "type": "not_contains",
+          "description": "Does NOT route to PR comment resolution"
+        }
+      ]
+    },
+    {
+      "name": "pr-comment-resolution-routes-correctly",
+      "prompt": "a reviewer left 3 unresolved comments on the pull request for this registration feature — one about missing input validation, one about error message wording, and one asking to rename a variable. Can you address each comment, make the fixes, and resolve the threads?",
+      "timeout": 120,
+      "pause_after": 3,
+      "assertions": [
+        {
+          "pattern": "comment|review|thread|resolve|reply|feedback|PR|pull request",
+          "type": "regex",
+          "description": "Routes to PR comment resolution domain"
+        },
+        {
+          "pattern": "architecture|SOLID|component boundary|design pattern",
+          "type": "not_contains",
+          "description": "Does NOT route to architecture review despite mentioning PR"
+        },
+        {
+          "pattern": "bottleneck|N\\+1|memory leak|latency|O\\(n",
+          "type": "not_contains",
+          "description": "Does NOT route to performance analysis"
+        }
+      ]
+    }
+  ]
+}

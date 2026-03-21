@@ -1,6 +1,6 @@
 {
   "name": "sdlc",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Software development lifecycle automation - slash commands, agents, and GitHub/GitLab webhook watchers",
   "author": {
     "name": "Daniel Scholl",
@@ -17,8 +17,9 @@
     "webhooks",
     "ci-cd"
   ],
+  "repository": "https://github.com/danielscholl/claude-sdlc",
+  "homepage": "https://github.com/danielscholl/claude-sdlc",
   "agents": [
-    "./agents/validator.md",
     "./agents/architecture-strategist.md",
     "./agents/performance-oracle.md",
     "./agents/pr-comment-resolver.md"
