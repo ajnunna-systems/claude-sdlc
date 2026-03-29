@@ -90,6 +90,20 @@ Multi-agent team bootstrapper that analyzes your codebase and generates tailored
 
 **Skill:** `init` — Analyzes project structure, runs an AI debate to determine optimal team composition, and generates `.claude/agents/*.md` files, config, and routing rules. Handles both existing projects and greenfield bootstrapping.
 
+## Documentation
+
+Human-readable guides for getting started and working with each plugin:
+
+| Guide | Description |
+|-------|-------------|
+| [Getting Started](docs/guides/getting-started.md) | Install the marketplace, install plugins, first commands |
+| [SDLC Workflow](docs/guides/sdlc-workflow.md) | Spec-first workflow, choosing the right command, full happy path |
+| [Cadre Setup](docs/guides/cadre-setup.md) | Agent teams, what cadre produces, validating your team |
+| [Skilltest Guide](docs/guides/skilltest-guide.md) | Testing AI plugin quality: four-layer framework walkthrough and maintenance |
+| [FAQ](docs/guides/faq.md) | Common questions across all plugins |
+
+---
+
 ## Testing
 
 A root Makefile provides a unified test runner across all plugins.
